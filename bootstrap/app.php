@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function (): void {
             $handler = static function (): JsonResponse {
                 return response()->json([
-                    'name' => config('app.name', 'Todo List API'),
+                    'name' => config('app.name', 'Laravel Api Starter Kit'),
                     'version' => config('api.version', '1.0.0'),
                     'status' => 'ok',
                     'current_version' => 'v1',
