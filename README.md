@@ -7,6 +7,61 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+# Laravel API Starter Kit
+
+An API-only starter kit built with **Laravel 13**, featuring **JWT authentication** (`php-open-source-saver/jwt-auth`), automatic **OpenAPI 3.1 documentation** (`dedoc/scramble`), and clean JSON root endpoints without frontend tooling overhead.
+
+## Installation
+
+You can create a new project using either the [Laravel Installer](https://laravel.com/docs/installation#installing-php) or Composer (`create-project`).
+
+### Using Laravel Installer (`--using`)
+
+1. Create a new project from this starter kit:
+
+```bash
+laravel new project-name --using=jonas-amilton/laravel-api-starter-kit
+```
+
+2. Enter the project directory, configure your database credentials in `.env`, and generate the JWT secret key:
+
+```bash
+cd project-name
+php artisan jwt:secret
+php artisan migrate
+```
+
+### Using Composer (`create-project`)
+
+1. Scaffold the project directly via Composer:
+
+```bash
+composer create-project jonas-amilton/laravel-api-starter-kit project-name
+```
+
+2. Enter the directory, configure your `.env` database settings, and generate the JWT secret:
+
+```bash
+cd project-name
+php artisan jwt:secret
+php artisan migrate
+```
+
+*(Note: This is an API-only starter kit—no Node.js or `npm` build step is required.)*
+
+## Running the Application
+
+Start the local development server:
+
+```bash
+php artisan serve
+```
+
+* **API Status:** `http://127.0.0.1:8000/` and `http://127.0.0.1:8000/api`
+* **OpenAPI Documentation (Scramble):** `http://127.0.0.1:8000/docs`
+* **OpenAPI JSON Spec:** `http://127.0.0.1:8000/docs.json`
+* **Test Suite:** `php artisan test`
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
