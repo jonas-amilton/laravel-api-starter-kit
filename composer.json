@@ -1,11 +1,16 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "jonas-amilton/laravel-api-starter-kit",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "API-only starter kit in Laravel 13 with JWT auth, OpenAPI docs, and JSON root endpoints.",
     "keywords": [
         "laravel",
-        "framework"
+        "framework",
+        "api",
+        "starter-kit",
+        "jwt",
+        "openapi",
+        "rest"
     ],
     "license": "MIT",
     "require": {
@@ -41,7 +46,8 @@
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
-            "@php artisan migrate --force"
+            "@php artisan migrate --force",
+            "@php artisan jwt:secret --force"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
