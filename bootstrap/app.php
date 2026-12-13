@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Middleware\VerifyOrigin;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -35,6 +37,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(fn () => null);
+        $middleware->api(prepend: [
+            VerifyOrigin::class,
+        ]);
+
+        // Uncomment when CACHE_STORE=redis to use Laravel's atomic Redis throttling.
+        // $middleware->throttleWithRedis();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (): bool => true);
@@ -54,6 +62,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (JWTException $e, Request $request): JsonResponse {
             return response()->json(['message' => 'Token invalid, expired, or missing.'], 401);
+        });
+
+        $exceptions->render(function (LockTimeoutException $e, Request $request): JsonResponse {
+            return response()->json(['message' => 'Session is busy. Try again.'], 409)
+                ->header('Retry-After', '1');
         });
 
         $exceptions->render(function (AccessDeniedHttpException $e, Request $request): JsonResponse {

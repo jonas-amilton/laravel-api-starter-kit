@@ -61,6 +61,20 @@ php artisan serve
 * **OpenAPI JSON Spec:** `http://127.0.0.1:8000/docs.json`
 * **Test Suite:** `php artisan test`
 
+## Production Checklist
+
+Before deploying, at minimum:
+
+- Set `APP_ENV=production`, `APP_DEBUG=false`, and the real `APP_URL`.
+- Generate `APP_KEY` (`php artisan key:generate`) and `JWT_SECRET` (`php artisan jwt:secret`).
+- Serve over HTTPS. Secure cookies default to on outside `local`/`testing`; you can also set `SESSION_SECURE_COOKIE=true`.
+- Set `CORS_ALLOWED_ORIGINS` to the exact frontend origin(s), comma separated. It is empty outside `local`/`testing`.
+- Behind a load balancer or proxy, configure trusted proxies in `bootstrap/app.php` (`$middleware->trustProxies(at: [...])`) so rate limits and logs see the client IP.
+- Use Redis in production: `CACHE_STORE=redis`. Then uncomment `$middleware->throttleWithRedis();` in `bootstrap/app.php` for atomic Redis throttling.
+- Run `php artisan migrate --force` and `php artisan config:cache`.
+- API docs are exposed only in `local` and `staging`; they return 403 in production by design.
+- Login is limited to 10 attempts per minute per IP and per email. The email limit can temporarily lock an account under a targeted attack; adjust or remove it in `app/Providers/AppServiceProvider.php` if that trade-off does not fit.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
