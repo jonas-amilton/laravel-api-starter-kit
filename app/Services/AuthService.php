@@ -29,11 +29,9 @@ class AuthService
             'password' => $data['password'],
         ]);
 
-        $token = $this->jwtAuth->fromUser($user);
-
         return [
             'user' => $user,
-            'token' => $this->formatToken($token),
+            'token' => $this->jwtAuth->fromUser($user),
         ];
     }
 
@@ -47,33 +45,24 @@ class AuthService
 
         return [
             'user' => $this->guard->user(),
-            'token' => $this->formatToken($token),
+            'token' => $token,
         ];
     }
 
-    public function refresh(): array
+    public function refresh(): string
     {
-        $newToken = $this->jwtAuth->parseToken()->refresh();
-
-        return $this->formatToken($newToken);
+        return $this->jwtAuth->parseToken()->refresh();
     }
 
     public function logout(): void
     {
-        $this->guard->logout(true);
-    }
+        $manager = $this->jwtAuth->manager();
+        $manager->setRefreshFlow();
 
-    /**
-     * @return array{access_token: string, token_type: string, expires_in: int}
-     */
-    private function formatToken(string $token): array
-    {
-        $ttlMinutes = (int) config('jwt.ttl', 60);
-
-        return [
-            'access_token' => $token,
-            'token_type' => 'Bearer',
-            'expires_in' => $ttlMinutes * 60,
-        ];
+        try {
+            $this->guard->logout(true);
+        } finally {
+            $manager->setRefreshFlow(false);
+        }
     }
 }

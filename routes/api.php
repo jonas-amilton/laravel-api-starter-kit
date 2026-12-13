@@ -10,8 +10,9 @@ Route::prefix('v1/auth')->group(function (): void {
         Route::post('/refresh', [AuthController::class, 'refresh']);
     });
 
+    Route::post('/logout', [AuthController::class, 'logout']);
+
     Route::middleware('auth:api')->group(function (): void {
         Route::get('/me', [AuthController::class, 'me']);
-        Route::post('/logout', [AuthController::class, 'logout']);
     });
 });
